@@ -244,3 +244,8 @@ body{padding-bottom:78px}
 @keyframes voiceWave { to{transform:scaleY(1.8)} }
 @media(max-width:850px){.heroActions{flex-wrap:wrap;row-gap:14px}.voiceButton{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.voiceButton.speaking .voiceBars i{animation:none}}
+
+/* Typing sound replay control */
+button.typingWrap { display:block; padding:0; border:0; background:none; color:inherit; cursor:pointer; text-align:inherit; }
+button.typingWrap:focus-visible { outline:1px solid var(--lime); outline-offset:12px; border-radius:2px; }
+button.typingWrap:hover .typingText { text-shadow:0 0 28px rgba(200,255,77,.12); }

@@ -98,9 +98,46 @@ const skillGroups = [
 export default function Home() {
   const progressRef = useRef<HTMLSpanElement>(null);
   const hasSpokenRef = useRef(false);
+  const typingTimerRef = useRef<number | null>(null);
+  const typingAudioRef = useRef<AudioContext | null>(null);
   const [activeSection, setActiveSection] = useState("top");
   const [openProject, setOpenProject] = useState<number | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [typingKey, setTypingKey] = useState(0);
+
+  const playTypingSound = useCallback(async () => {
+    if (!("AudioContext" in window)) return;
+    if (typingTimerRef.current) window.clearInterval(typingTimerRef.current);
+    if (typingAudioRef.current) await typingAudioRef.current.close().catch(() => undefined);
+    const audio = new AudioContext();
+    typingAudioRef.current = audio;
+    await audio.resume().catch(() => undefined);
+    let key = 0;
+    const click = () => {
+      if (audio.state !== "running") return;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = "square";
+      oscillator.frequency.value = 1050 + (key % 3) * 85;
+      gain.gain.setValueAtTime(0.018, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.025);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.028);
+      key += 1;
+      if (key >= 25) {
+        if (typingTimerRef.current) window.clearInterval(typingTimerRef.current);
+        typingTimerRef.current = null;
+      }
+    };
+    click();
+    typingTimerRef.current = window.setInterval(click, 102);
+  }, []);
+
+  const replayTyping = useCallback(() => {
+    setTypingKey(key => key + 1);
+    void playTypingSound();
+  }, [playTypingSound]);
 
   const speakIntro = useCallback((force = false) => {
     if (!("speechSynthesis" in window)) return;
@@ -139,6 +176,14 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
   }, []);
+
+  useEffect(() => {
+    void playTypingSound();
+    return () => {
+      if (typingTimerRef.current) window.clearInterval(typingTimerRef.current);
+      typingAudioRef.current?.close().catch(() => undefined);
+    };
+  }, [playTypingSound]);
 
   useEffect(() => {
     const hero = document.getElementById("top");
@@ -191,7 +236,7 @@ export default function Home() {
       <div className="scrollProgress" aria-hidden="true"><span ref={progressRef} /></div>
       <section className="introGate" aria-label="Portfolio introduction">
         <div className="introMark">UY<span>.</span></div>
-        <div className="typingWrap"><h1 className="typingText">Usman Yousuf&apos;s PORTFOLIO</h1></div>
+        <button className="typingWrap" onClick={replayTyping} aria-label="Replay portfolio typing animation with sound" title="Click to replay with sound"><h1 className="typingText" key={typingKey}>Usman Yousuf&apos;s PORTFOLIO</h1></button>
         <p className="introSub">Flutter · Android · Product Engineering</p>
         <a className="scrollCue" href="#top"><span>Scroll to enter</span><i /></a>
       </section>
