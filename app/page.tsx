@@ -61,10 +61,38 @@ const projects = [
 ];
 
 const skillGroups = [
-  { title: "Mobile", skills: ["Flutter", "Dart", "Kotlin", "Java", "Android SDK", "Jetpack Compose"] },
-  { title: "Engineering", skills: ["MVVM", "Clean Architecture", "BLoC / Provider", "Hilt / Dagger", "Unit & UI Testing", "CI/CD"] },
-  { title: "Data & APIs", skills: ["REST APIs", "Firebase Auth", "Remote Config", "Firestore", "Analytics", "Real-time Charting"] },
-  { title: "Product", skills: ["A/B Testing", "Feature Flags", "UI/UX Collaboration", "SEO", "Google Ads", "Meta Ads"] },
+  { title: "Mobile", skills: [
+    { name: "Flutter", description: "Cross-platform UI toolkit.", url: "https://docs.flutter.dev/" },
+    { name: "Dart", description: "Language that powers Flutter.", url: "https://dart.dev/overview" },
+    { name: "Kotlin", description: "Modern language for Android.", url: "https://kotlinlang.org/docs/home.html" },
+    { name: "Java", description: "General-purpose JVM language.", url: "https://dev.java/learn/" },
+    { name: "Android SDK", description: "Tools and APIs for Android apps.", url: "https://developer.android.com/develop" },
+    { name: "Jetpack Compose", description: "Modern native Android UI.", url: "https://developer.android.com/compose" },
+  ] },
+  { title: "Engineering", skills: [
+    { name: "MVVM", description: "Separates UI, state and data.", url: "https://developer.android.com/topic/architecture" },
+    { name: "Clean Architecture", description: "Keeps app layers independent.", url: "https://docs.flutter.dev/app-architecture/guide" },
+    { name: "BLoC / Provider", description: "Patterns for managing app state.", url: "https://docs.flutter.dev/data-and-backend/state-mgmt/options" },
+    { name: "Hilt / Dagger", description: "Dependency injection for Android.", url: "https://developer.android.com/training/dependency-injection/hilt-android" },
+    { name: "Unit & UI Testing", description: "Automated behavior verification.", url: "https://developer.android.com/training/testing" },
+    { name: "CI/CD", description: "Automated build and delivery workflows.", url: "https://docs.github.com/actions/about-github-actions/understanding-github-actions" },
+  ] },
+  { title: "Data & APIs", skills: [
+    { name: "REST APIs", description: "HTTP interfaces between systems.", url: "https://developer.mozilla.org/en-US/docs/Glossary/REST" },
+    { name: "Firebase Auth", description: "Managed user authentication.", url: "https://firebase.google.com/docs/auth" },
+    { name: "Remote Config", description: "Change behavior without app updates.", url: "https://firebase.google.com/docs/remote-config" },
+    { name: "Firestore", description: "Real-time cloud document database.", url: "https://firebase.google.com/docs/firestore" },
+    { name: "Analytics", description: "Measure app usage and engagement.", url: "https://firebase.google.com/docs/analytics" },
+    { name: "Real-time Charting", description: "Live data visualization in Flutter.", url: "https://docs.flutter.dev/ui/animations" },
+  ] },
+  { title: "Product", skills: [
+    { name: "A/B Testing", description: "Compare variants using experiments.", url: "https://firebase.google.com/docs/ab-testing" },
+    { name: "Feature Flags", description: "Control feature availability remotely.", url: "https://firebase.google.com/docs/remote-config/rollouts" },
+    { name: "UI/UX Collaboration", description: "Design and engineering working together.", url: "https://developer.android.com/design/ui" },
+    { name: "SEO", description: "Improve visibility in web search.", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" },
+    { name: "Google Ads", description: "Google's paid advertising platform.", url: "https://support.google.com/google-ads/answer/6146252" },
+    { name: "Meta Ads", description: "Advertising across Meta platforms.", url: "https://www.facebook.com/business/ads" },
+  ] },
 ];
 
 export default function Home() {
@@ -182,7 +210,7 @@ export default function Home() {
       <section className="section skills reveal" id="skills">
         <div className="sectionHeader"><div><p className="sectionKicker">Capabilities</p><h2>Tools are temporary.<br />Craft is permanent.</h2></div><span className="sectionNumber">04</span></div>
         <div className="skillGrid">
-          {skillGroups.map((group, index) => <article key={group.title}><span>0{index + 1}</span><h3>{group.title}</h3><div>{group.skills.map(skill => <p key={skill}>{skill}</p>)}</div></article>)}
+          {skillGroups.map((group, index) => <article key={group.title}><span>0{index + 1}</span><h3>{group.title}</h3><div className="capabilityTerms">{group.skills.map(skill => <a href={skill.url} target="_blank" rel="noreferrer" key={skill.name}><span>{skill.name} ↗</span><small>{skill.description}</small></a>)}</div></article>)}
         </div>
         <div className="education"><p className="sectionKicker">Education</p><div><h3>B.Tech · Computer Science</h3><p>Guru Gobind Singh Indraprastha University · February 2023 · 8.6 CGPA</p></div></div>
       </section>
