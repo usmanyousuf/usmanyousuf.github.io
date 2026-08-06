@@ -164,3 +164,35 @@ main { background:#030303; --mx:50vw; --my:50vh; }
 .capabilityTerms span { display:block; color:#c8cdc6; font-size:12px; line-height:1.35; }
 .capabilityTerms small { display:block; color:#747a73; font-size:10px; line-height:1.4; margin-top:3px; }
 .capabilityTerms a:hover span,.capabilityTerms a:focus-visible span { color:var(--lime); }
+
+/* Simple portrait hero */
+.characterPortrait { width:35vw; height:66vh; right:5vw; bottom:13vh; background-image:url('/usman-profile.png'); background-size:cover; background-position:center; border-radius:28px; mask-image:linear-gradient(to bottom,black 76%,transparent 100%); filter:saturate(.78) contrast(1.08) drop-shadow(0 28px 45px rgba(0,0,0,.72)); transform-origin:center bottom; animation:profileFloat 7s ease-in-out infinite; }
+.characterPortrait:before,.characterPortrait:after { display:none; }
+.hero:hover .characterPortrait { animation:profileFloat 7s ease-in-out infinite; transform:none; }
+@keyframes profileFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-9px) scale(1.008)} }
+
+/* Project case studies */
+.projectHeading h2 em { color:var(--lime); font-style:normal; }
+.projectLead { max-width:510px; color:var(--muted); font-size:14px; line-height:1.65; margin:26px 0 0; }
+.projectCard { position:relative; }
+.projectVisual { isolation:isolate; background:#070909; }
+.projectVisual:before { content:""; position:absolute; inset:0; z-index:-2; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:38px 38px; }
+.projectVisual:after { content:""; position:absolute; width:65%; aspect-ratio:1; z-index:-1; border-radius:50%; filter:blur(55px); opacity:.24; transition:transform .6s,opacity .4s; }
+.visual1:after { background:#65a72e; }.visual2:after { background:#225daf; }.visual3:after { background:#7336c7; }
+.projectCard:hover .projectVisual:after { transform:scale(1.2) translateY(-5%); opacity:.36; }
+.projectNumber { position:absolute; top:22px; left:25px; color:rgba(255,255,255,.32); font:11px var(--font-geist-mono),monospace; }
+.projectMark { color:var(--ink); font:650 clamp(44px,6vw,88px)/1 var(--font-geist-mono),monospace; letter-spacing:-.09em; text-shadow:0 0 35px rgba(200,255,77,.2); transform:rotate(-5deg); transition:transform .45s; }
+.visual2 .projectMark,.visual3 .projectMark { font-size:46px; }
+.projectCard:hover .projectMark { transform:rotate(0) scale(1.08); }
+.projectStack { position:absolute; left:24px; right:24px; bottom:22px; display:flex; flex-wrap:wrap; gap:7px; }
+.projectStack span { padding:6px 8px; border:1px solid rgba(255,255,255,.15); background:rgba(0,0,0,.42); color:#bec4bc; font:8px var(--font-geist-mono),monospace; letter-spacing:.08em; text-transform:uppercase; backdrop-filter:blur(5px); }
+.projectInfo { padding:28px; }
+.projectMeta { display:flex; justify-content:space-between; gap:16px; color:#656b64; font:9px var(--font-geist-mono),monospace; text-transform:uppercase; letter-spacing:.08em; }
+.projectInfo h3 { font-size:clamp(25px,3vw,38px); margin-top:24px; }
+.projectInfo>p { color:#9aa098; font-size:13px; line-height:1.65; max-width:560px; }
+.projectFoot { display:flex; justify-content:space-between; align-items:center; padding-top:23px; margin-top:26px; border-top:1px solid var(--line); color:#696f68; font:9px var(--font-geist-mono),monospace; text-transform:uppercase; letter-spacing:.08em; }
+.projectFoot i { width:31px; height:31px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; color:var(--lime); font-style:normal; transition:.25s; }
+.projectCard:hover .projectFoot i { background:var(--lime); color:#080a08; transform:rotate(45deg); }
+@media(max-width:900px) { .characterPortrait{width:47vw;height:58vh;right:-2vw;bottom:17vh} }
+@media(max-width:600px) { .characterPortrait{width:72vw;height:55vh;right:-27vw;bottom:7vh;opacity:.34;border-radius:20px}.projectLead{font-size:12px}.projectCard:first-child .projectVisual{min-height:390px} }
+@media(prefers-reduced-motion:reduce) { .characterPortrait{animation:none}.projectMark,.projectVisual:after,.projectFoot i{transition:none} }

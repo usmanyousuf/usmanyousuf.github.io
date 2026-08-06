@@ -55,9 +55,9 @@ const experience = [
 ];
 
 const projects = [
-  { number: "01", title: "Currency Converter", type: "Flutter · Live exchange-rate API · Responsive UI", tag: "App" },
-  { number: "02", title: "Higher or Lower", type: "Dart · State management · Game-loop logic", tag: "Game" },
-  { number: "03", title: "Firebase Use Cases", type: "Peer-reviewed implementation research · IJSREM", tag: "Research" },
+  { number: "01", title: "Currency Converter", type: "Mobile utility", tag: "Flutter App", description: "A clean currency conversion experience that turns live exchange-rate data into quick, readable answers.", stack: ["Flutter", "REST API", "Responsive UI"], mark: "₹ / $" },
+  { number: "02", title: "Higher or Lower", type: "Interactive game", tag: "Dart Game", description: "A focused number-guessing game built to explore state changes, feedback loops and simple game logic.", stack: ["Dart", "State", "Game Loop"], mark: "↑ ↓" },
+  { number: "03", title: "Firebase Use Cases", type: "Published research", tag: "IJSREM Paper", description: "Peer-reviewed research translating Firebase concepts into practical implementation patterns for real applications.", stack: ["Firebase", "Research", "Architecture"], mark: "F / R" },
 ];
 
 const skillGroups = [
@@ -164,9 +164,9 @@ export default function Home() {
 
       <section className="section introStrip reveal" aria-label="Profile summary">
         <p className="sectionKicker">What I do</p>
-        <p className="statement">I bridge <span>product thinking</span>, polished UI and dependable engineering — from energy intelligence dashboards to learning experiences used at scale.</p>
+        <p className="statement">I build mobile products that make <span>complex information feel simple</span> — fast dashboards for energy teams, intuitive learning tools for students, and reusable systems that help teams ship better.</p>
         <div className="stats">
-          <div><strong>3+</strong><span>Years shipping mobile apps</span></div>
+          <div><strong>4+</strong><span>Years shipping mobile apps</span></div>
           <div><strong>50K+</strong><span>Users reached by rollouts</span></div>
           <div><strong>8.6</strong><span>B.Tech CGPA</span></div>
         </div>
@@ -196,12 +196,15 @@ export default function Home() {
       </section>
 
       <section className="section projects reveal" id="projects">
-        <div className="sectionHeader"><div><p className="sectionKicker">Projects & research</p><h2>Things I&apos;ve<br />brought to life.</h2></div><span className="sectionNumber">03</span></div>
+        <div className="sectionHeader projectHeading"><div><p className="sectionKicker">Projects & research</p><h2>Built to solve.<br /><em>Designed to last.</em></h2><p className="projectLead">Small experiments and focused builds that sharpen how I think about useful products.</p></div><span className="sectionNumber">03</span></div>
         <div className="projectGrid">
           {projects.map((project, index) => (
             <article className="projectCard" key={project.title}>
-              <div className={`projectVisual visual${index + 1}`} aria-hidden="true"><div className="device"><div className="deviceScreen"><span>{project.number}</span></div></div></div>
-              <div className="projectInfo"><span className="tag">{project.tag}</span><h3>{project.title}</h3><p>{project.type}</p></div>
+              <div className={`projectVisual visual${index + 1}`} aria-hidden="true">
+                <span className="projectNumber">{project.number}</span><div className="projectMark">{project.mark}</div>
+                <div className="projectStack">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
+              </div>
+              <div className="projectInfo"><div className="projectMeta"><span className="tag">{project.tag}</span><span>{project.type}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="projectFoot"><span>Selected work</span><i>↗</i></div></div>
             </article>
           ))}
         </div>
