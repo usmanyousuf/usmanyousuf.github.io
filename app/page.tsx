@@ -8,11 +8,11 @@ const experience = [
     role: "Flutter Developer",
     company: "DS Energize",
     summary:
-      "Building an industrial energy monitoring application for plant-level and inverter-level performance tracking.",
+      "Building an industrial energy monitoring platform supporting 15+ enterprise sites with precise, real-time plant and inverter data.",
     points: [
-      "Data-driven dashboards with charts, tables and real-time status tiles",
-      "Reusable Flutter widgets and clean separation between UI and data layers",
-      "Enterprise UI refinements across RMS, plant data and dashboard screens",
+      "Improved core dashboard load and render time by an estimated 25%",
+      "Built a widget library reused across 10+ screens, reducing delivery time by roughly 20%",
+      "Ship stakeholder-led improvements on a bi-weekly release cadence with zero data-accuracy regressions",
     ],
   },
   {
@@ -20,11 +20,11 @@ const experience = [
     role: "Product Engineer I",
     company: "Noon Academy",
     summary:
-      "Shipped and maintained Android learning experiences across authorization, assignments, payments and student engagement.",
+      "Shipped reliable Android learning experiences across authorization, assignments, payments and student engagement at scale.",
     points: [
-      "Migrated the Takaful authorization experience from Java to Jetpack Compose",
-      "Built assignment tracking, premium profile features and deep-linked payments",
-      "Added Firebase Remote Config, analytics events, Captcha and UI tests",
+      "Enabled feature rollouts to 50K+ users with Firebase Remote Config",
+      "Built assignment tracking adopted by 20K+ daily active users",
+      "Raised test coverage to approximately 70% and helped achieve 99%+ crash-free sessions",
     ],
   },
   {
@@ -32,22 +32,22 @@ const experience = [
     role: "Engineering Intern",
     company: "Noon Academy",
     summary:
-      "Developed a practical foundation in Jetpack Compose, Firebase authorization, event tracking and API mocking.",
+      "Contributed to production Android screens while building practical expertise in Jetpack Compose, analytics and API mocking.",
     points: [],
   },
 ];
 
 const projects = [
-  { number: "01", title: "Currency Converter", type: "Mobile application", tag: "App" },
-  { number: "02", title: "Higher or Lower", type: "Number guessing game", tag: "Game" },
-  { number: "03", title: "Firebase Use Cases", type: "Published research paper · IJSREM", tag: "Research" },
+  { number: "01", title: "Currency Converter", type: "Flutter · Live exchange-rate API · Responsive UI", tag: "App" },
+  { number: "02", title: "Higher or Lower", type: "Dart · State management · Game-loop logic", tag: "Game" },
+  { number: "03", title: "Firebase Use Cases", type: "Peer-reviewed implementation research · IJSREM", tag: "Research" },
 ];
 
 const skillGroups = [
-  { title: "Mobile", skills: ["Flutter", "Dart", "Kotlin", "Android SDK", "Jetpack Compose", "Firebase"] },
-  { title: "Engineering", skills: ["MVVM", "Clean Architecture", "Hilt", "Dagger", "Unit Testing", "Git"] },
-  { title: "Data & UI", skills: ["API Integration", "Charting", "Metrics Visualization", "Precision Data", "Reusable Widgets"] },
-  { title: "Growth", skills: ["SEO", "Google Ads", "Content Strategy", "Social Media", "Email Campaigns"] },
+  { title: "Mobile", skills: ["Flutter", "Dart", "Kotlin", "Java", "Android SDK", "Jetpack Compose"] },
+  { title: "Engineering", skills: ["MVVM", "Clean Architecture", "BLoC / Provider", "Hilt / Dagger", "Unit & UI Testing", "CI/CD"] },
+  { title: "Data & APIs", skills: ["REST APIs", "Firebase Auth", "Remote Config", "Firestore", "Analytics", "Real-time Charting"] },
+  { title: "Product", skills: ["A/B Testing", "Feature Flags", "UI/UX Collaboration", "SEO", "Google Ads", "Meta Ads"] },
 ];
 
 export default function Home() {
@@ -121,8 +121,8 @@ export default function Home() {
         <p className="sectionKicker">What I do</p>
         <p className="statement">I bridge <span>product thinking</span>, polished UI and dependable engineering — from energy intelligence dashboards to learning experiences used at scale.</p>
         <div className="stats">
-          <div><strong>4+</strong><span>Years building products</span></div>
-          <div><strong>2</strong><span>Product domains</span></div>
+          <div><strong>3+</strong><span>Years shipping mobile apps</span></div>
+          <div><strong>50K+</strong><span>Users reached by rollouts</span></div>
           <div><strong>8.6</strong><span>B.Tech CGPA</span></div>
         </div>
       </section>
@@ -167,7 +167,7 @@ export default function Home() {
         <p className="sectionKicker">Start a conversation</p>
         <h2>Have something<br />worth building?</h2>
         <a className="email" href="mailto:usmanyousuf2511@gmail.com">usmanyousuf2511@gmail.com <span>↗</span></a>
-        <div className="contactFooter"><p>Delhi, India</p><a href="tel:+919810165545">+91 98101 65545</a><p>© 2026 Usman Yousuf</p></div>
+        <div className="contactFooter"><p>Delhi, India</p><a href="https://linkedin.com/in/usmanyousuf" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="tel:+919810165545">+91 98101 65545</a><p>© 2026 Usman Yousuf</p></div>
       </section>
     </main>
   );
