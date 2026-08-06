@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const experience = [
   {
@@ -97,8 +97,33 @@ const skillGroups = [
 
 export default function Home() {
   const progressRef = useRef<HTMLSpanElement>(null);
+  const hasSpokenRef = useRef(false);
   const [activeSection, setActiveSection] = useState("top");
   const [openProject, setOpenProject] = useState<number | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const speakIntro = useCallback((force = false) => {
+    if (!("speechSynthesis" in window)) return;
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+    if (hasSpokenRef.current && !force) return;
+    window.speechSynthesis.cancel();
+    const message = new SpeechSynthesisUtterance(
+      "Hi, I'm Usman Yousuf, a Flutter and Android engineer based in Delhi. I build fast, reliable mobile products that turn complex information into simple experiences. My work spans industrial energy dashboards, learning platforms used at scale, reusable design systems, and dependable app architecture. Welcome to my portfolio."
+    );
+    const voices = window.speechSynthesis.getVoices();
+    message.voice = voices.find(voice => voice.lang === "en-IN") ?? voices.find(voice => voice.lang.startsWith("en")) ?? null;
+    message.rate = 0.94;
+    message.pitch = 0.96;
+    message.onstart = () => setIsSpeaking(true);
+    message.onend = () => setIsSpeaking(false);
+    message.onerror = () => setIsSpeaking(false);
+    hasSpokenRef.current = true;
+    window.speechSynthesis.speak(message);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -114,6 +139,19 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
   }, []);
+
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio > 0.45) {
+        speakIntro();
+        observer.disconnect();
+      }
+    }, { threshold: [0.45] });
+    observer.observe(hero);
+    return () => { observer.disconnect(); window.speechSynthesis?.cancel(); };
+  }, [speakIntro]);
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("#top,#work,#projects,#skills,#contact");
@@ -177,6 +215,7 @@ export default function Home() {
           <div className="heroActions">
             <a className="primaryButton" href="#work">Explore my work <span>↓</span></a>
             <a className="textButton" href="/Usman-Yousuf-CV.pdf" download>Download CV <span>↗</span></a>
+            <button className={`voiceButton ${isSpeaking ? "speaking" : ""}`} onClick={() => speakIntro(true)} aria-pressed={isSpeaking} aria-label={isSpeaking ? "Stop spoken introduction" : "Play spoken introduction"}><span className="voiceBars"><i /><i /><i /></span>{isSpeaking ? "Stop voice" : "Hear intro"}</button>
           </div>
         </div>
         <div className="heroIndex"><span>01</span><div /><span>05</span></div>

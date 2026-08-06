@@ -235,3 +235,12 @@ main { background:#030303; --mx:50vw; --my:50vh; }
 body{padding-bottom:78px}
 @media(max-width:650px){.bottomDock{bottom:10px;width:calc(100% - 20px);justify-content:space-between}.bottomDock a{min-width:0;flex:1;padding-left:5px;padding-right:5px}.codeBody{padding:23px 15px;font-size:10px}.codeGroup{margin-left:8px}.codeGroup a{grid-template-columns:1fr;margin-left:12px;gap:0;padding:5px 7px}.caseDetails>div{grid-template-columns:1fr;gap:8px}.techTicker{height:46px}}
 @media(prefers-reduced-motion:reduce){.techTicker>div,.caseOverlay,.casePanel{animation:none}}
+
+/* Spoken hero introduction */
+.voiceButton { display:inline-flex; align-items:center; gap:9px; padding:12px 14px; border:1px solid rgba(200,255,77,.24); border-radius:999px; background:rgba(8,10,9,.72); color:#aeb4ac; cursor:pointer; font:9px var(--font-geist-mono),monospace; letter-spacing:.08em; text-transform:uppercase; transition:.25s; }
+.voiceButton:hover,.voiceButton:focus-visible,.voiceButton.speaking { color:#071009; background:var(--lime); border-color:var(--lime); outline:none; }
+.voiceBars { height:14px; display:flex; align-items:center; gap:2px; }.voiceBars i { width:2px; height:5px; display:block; background:currentColor; border-radius:2px; }
+.voiceButton.speaking .voiceBars i { animation:voiceWave .7s ease-in-out infinite alternate; }.voiceButton.speaking .voiceBars i:nth-child(2){animation-delay:-.35s;height:11px}.voiceButton.speaking .voiceBars i:nth-child(3){animation-delay:-.15s;height:8px}
+@keyframes voiceWave { to{transform:scaleY(1.8)} }
+@media(max-width:850px){.heroActions{flex-wrap:wrap;row-gap:14px}.voiceButton{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.voiceButton.speaking .voiceBars i{animation:none}}
