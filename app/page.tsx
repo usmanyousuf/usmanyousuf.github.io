@@ -14,6 +14,12 @@ const experience = [
       "Built a widget library reused across 10+ screens, reducing delivery time by roughly 20%",
       "Ship stakeholder-led improvements on a bi-weekly release cadence with zero data-accuracy regressions",
     ],
+    terms: [
+      { name: "Flutter", description: "Google's toolkit for building cross-platform apps.", url: "https://docs.flutter.dev/" },
+      { name: "Widgets", description: "The reusable building blocks of a Flutter interface.", url: "https://docs.flutter.dev/ui/widgets-intro" },
+      { name: "App performance", description: "How Flutter measures and improves rendering speed.", url: "https://docs.flutter.dev/perf" },
+      { name: "App architecture", description: "Patterns that separate UI, logic and data cleanly.", url: "https://docs.flutter.dev/app-architecture" },
+    ],
   },
   {
     period: "May 2022 — Dec 2024",
@@ -26,6 +32,12 @@ const experience = [
       "Built assignment tracking adopted by 20K+ daily active users",
       "Raised test coverage to approximately 70% and helped achieve 99%+ crash-free sessions",
     ],
+    terms: [
+      { name: "Android", description: "Google's platform and developer ecosystem for mobile apps.", url: "https://developer.android.com/get-started/overview" },
+      { name: "Jetpack Compose", description: "Android's modern toolkit for building native interfaces.", url: "https://developer.android.com/compose" },
+      { name: "Remote Config", description: "Firebase service for changing app behavior without an update.", url: "https://firebase.google.com/docs/remote-config" },
+      { name: "UI testing", description: "Automated checks that verify interface behavior.", url: "https://developer.android.com/develop/ui/compose/testing" },
+    ],
   },
   {
     period: "Oct 2021 — May 2022",
@@ -34,6 +46,11 @@ const experience = [
     summary:
       "Contributed to production Android screens while building practical expertise in Jetpack Compose, analytics and API mocking.",
     points: [],
+    terms: [
+      { name: "Analytics", description: "Events and metrics used to understand how features are used.", url: "https://firebase.google.com/docs/analytics" },
+      { name: "API mocking", description: "Simulated API responses used to build and test independently.", url: "https://developer.android.com/training/testing/other-components/services" },
+      { name: "Firebase Auth", description: "Firebase tools for secure user sign-in and identity.", url: "https://firebase.google.com/docs/auth" },
+    ],
   },
 ];
 
@@ -136,6 +153,13 @@ export default function Home() {
               <div className="jobBody">
                 <h3>{job.role}</h3><p className="company">{job.company}</p><p className="jobSummary">{job.summary}</p>
                 {job.points.length > 0 && <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+                <div className="termLinks" aria-label={`Learn technical terms used in ${job.role}`}>
+                  {job.terms.map((term) => (
+                    <a href={term.url} target="_blank" rel="noreferrer" key={term.name}>
+                      <span>{term.name} ↗</span><small>{term.description}</small>
+                    </a>
+                  ))}
+                </div>
               </div>
               <div className="jobArrow">↗</div>
             </article>
