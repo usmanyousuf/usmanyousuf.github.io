@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const experience = [
   {
@@ -55,9 +55,9 @@ const experience = [
 ];
 
 const projects = [
-  { number: "01", title: "Currency Converter", type: "Mobile utility", tag: "Flutter App", description: "A clean currency conversion experience that turns live exchange-rate data into quick, readable answers.", stack: ["Flutter", "REST API", "Responsive UI"], mark: "₹ / $" },
-  { number: "02", title: "Higher or Lower", type: "Interactive game", tag: "Dart Game", description: "A focused number-guessing game built to explore state changes, feedback loops and simple game logic.", stack: ["Dart", "State", "Game Loop"], mark: "↑ ↓" },
-  { number: "03", title: "Firebase Use Cases", type: "Published research", tag: "IJSREM Paper", description: "Peer-reviewed research translating Firebase concepts into practical implementation patterns for real applications.", stack: ["Firebase", "Research", "Architecture"], mark: "F / R" },
+  { number: "01", title: "Currency Converter", type: "Mobile utility", tag: "Flutter App", description: "A clean currency conversion experience that turns live exchange-rate data into quick, readable answers.", stack: ["Flutter", "REST API", "Responsive UI"], mark: "₹ / $", challenge: "Make frequently changing financial data feel immediate and easy to understand on any screen size.", approach: "Separated API data from presentation, designed clear conversion states, and kept the interface focused on one primary action.", takeaway: "Reliable data handling matters as much as polished visual feedback." },
+  { number: "02", title: "Higher or Lower", type: "Interactive game", tag: "Dart Game", description: "A focused number-guessing game built to explore state changes, feedback loops and simple game logic.", stack: ["Dart", "State", "Game Loop"], mark: "↑ ↓", challenge: "Turn a tiny game mechanic into an experience that stays clear, responsive and rewarding.", approach: "Modeled each round as predictable state, added immediate feedback, and kept the game loop intentionally lightweight.", takeaway: "Small products are excellent laboratories for interaction design." },
+  { number: "03", title: "Firebase Use Cases", type: "Published research", tag: "IJSREM Paper", description: "Peer-reviewed research translating Firebase concepts into practical implementation patterns for real applications.", stack: ["Firebase", "Research", "Architecture"], mark: "F / R", challenge: "Explain where Firebase fits in real application architecture beyond basic setup tutorials.", approach: "Studied practical implementation patterns and organized them into a peer-reviewed technical paper published by IJSREM.", takeaway: "Good engineering communication turns tools into repeatable decisions." },
 ];
 
 const skillGroups = [
@@ -97,6 +97,8 @@ const skillGroups = [
 
 export default function Home() {
   const progressRef = useRef<HTMLSpanElement>(null);
+  const [activeSection, setActiveSection] = useState("top");
+  const [openProject, setOpenProject] = useState<number | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -112,6 +114,24 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
   }, []);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>("#top,#work,#projects,#skills,#contact");
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible?.target.id) setActiveSection(visible.target.id);
+    }, { threshold: [0.2, 0.45, 0.7], rootMargin: "-15% 0px -45%" });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (openProject === null) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenProject(null); };
+    document.body.classList.add("modalOpen");
+    window.addEventListener("keydown", close);
+    return () => { document.body.classList.remove("modalOpen"); window.removeEventListener("keydown", close); };
+  }, [openProject]);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(".reveal");
@@ -162,6 +182,10 @@ export default function Home() {
         <div className="heroIndex"><span>01</span><div /><span>05</span></div>
       </section>
 
+      <div className="techTicker" aria-label="Technology highlights"><div>
+        {["Flutter · Dart", "Kotlin · Compose", "Clean Architecture", "Firebase · REST APIs", "Data-driven UI", "Testing · CI/CD", "Flutter · Dart", "Kotlin · Compose", "Clean Architecture", "Firebase · REST APIs", "Data-driven UI", "Testing · CI/CD"].map((item,index)=><span key={`${item}-${index}`}>// {item}</span>)}
+      </div></div>
+
       <section className="section introStrip reveal" aria-label="Profile summary">
         <p className="sectionKicker">What I do</p>
         <p className="statement">I build mobile products that make <span>complex information feel simple</span> — fast dashboards for energy teams, intuitive learning tools for students, and reusable systems that help teams ship better.</p>
@@ -204,7 +228,7 @@ export default function Home() {
                 <span className="projectNumber">{project.number}</span><div className="projectMark">{project.mark}</div>
                 <div className="projectStack">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
               </div>
-              <div className="projectInfo"><div className="projectMeta"><span className="tag">{project.tag}</span><span>{project.type}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="projectFoot"><span>Selected work</span><i>↗</i></div></div>
+              <div className="projectInfo"><div className="projectMeta"><span className="tag">{project.tag}</span><span>{project.type}</span></div><h3>{project.title}</h3><p>{project.description}</p><button className="projectFoot" onClick={() => setOpenProject(index)}><span>View case study</span><i>↗</i></button></div>
             </article>
           ))}
         </div>
@@ -212,8 +236,12 @@ export default function Home() {
 
       <section className="section skills reveal" id="skills">
         <div className="sectionHeader"><div><p className="sectionKicker">Capabilities</p><h2>Tools are temporary.<br />Craft is permanent.</h2></div><span className="sectionNumber">04</span></div>
-        <div className="skillGrid">
-          {skillGroups.map((group, index) => <article key={group.title}><span>0{index + 1}</span><h3>{group.title}</h3><div className="capabilityTerms">{group.skills.map(skill => <a href={skill.url} target="_blank" rel="noreferrer" key={skill.name}><span>{skill.name} ↗</span><small>{skill.description}</small></a>)}</div></article>)}
+        <div className="codeSkills" aria-label="Technical capabilities shown as code">
+          <div className="codeTop"><span /><span /><span /><p>capabilities.dart</p></div>
+          <div className="codeBody"><p><b>class</b> <strong>UsmanYousuf</strong> <span>{`{`}</span></p>
+            {skillGroups.map((group) => <div className="codeGroup" key={group.title}><p><i>final</i> <em>{group.title.toLowerCase().replaceAll(" ", "_").replace("&", "and")}</em> = [</p>{group.skills.map(skill => <a href={skill.url} target="_blank" rel="noreferrer" key={skill.name}><span>&quot;{skill.name}&quot;,</span><small>// {skill.description}</small></a>)}<p>];</p></div>)}
+            <p><span>{`}`}</span></p>
+          </div>
         </div>
         <div className="education"><p className="sectionKicker">Education</p><div><h3>B.Tech · Computer Science</h3><p>Guru Gobind Singh Indraprastha University · February 2023 · 8.6 CGPA</p></div></div>
       </section>
@@ -224,6 +252,16 @@ export default function Home() {
         <a className="email" href="mailto:usmanyousuf2511@gmail.com">usmanyousuf2511@gmail.com <span>↗</span></a>
         <div className="contactFooter"><p>Delhi, India</p><a href="https://linkedin.com/in/usmanyousuf" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="tel:+919810165545">+91 98101 65545</a><p>© 2026 Usman Yousuf</p></div>
       </section>
+
+      <nav className="bottomDock" aria-label="Section navigation">
+        {[{id:"top",label:"Home",icon:"⌂"},{id:"work",label:"Work",icon:"◫"},{id:"projects",label:"Projects",icon:"◇"},{id:"skills",label:"Skills",icon:"≡"},{id:"contact",label:"Contact",icon:"↗"}].map(item => <a href={`#${item.id}`} className={activeSection===item.id?"active":""} key={item.id}><span>{item.icon}</span><small>{item.label}</small></a>)}
+      </nav>
+
+      {openProject !== null && <div className="caseOverlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpenProject(null); }}><article className="casePanel" role="dialog" aria-modal="true" aria-labelledby="case-title">
+        <button className="caseClose" onClick={() => setOpenProject(null)} aria-label="Close project case study">×</button><p className="sectionKicker">Case study · {projects[openProject].number}</p><h2 id="case-title">{projects[openProject].title}</h2><p className="caseIntro">{projects[openProject].description}</p>
+        <div className="caseDetails"><div><span>Challenge</span><p>{projects[openProject].challenge}</p></div><div><span>Approach</span><p>{projects[openProject].approach}</p></div><div><span>Takeaway</span><p>{projects[openProject].takeaway}</p></div></div>
+        <div className="caseStack">{projects[openProject].stack.map(item=><span key={item}>{item}</span>)}</div>
+      </article></div>}
     </main>
   );
 }
