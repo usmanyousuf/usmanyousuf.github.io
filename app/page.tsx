@@ -1,0 +1,174 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const experience = [
+  {
+    period: "Jan 2025 — Present",
+    role: "Flutter Developer",
+    company: "DS Energize",
+    summary:
+      "Building an industrial energy monitoring application for plant-level and inverter-level performance tracking.",
+    points: [
+      "Data-driven dashboards with charts, tables and real-time status tiles",
+      "Reusable Flutter widgets and clean separation between UI and data layers",
+      "Enterprise UI refinements across RMS, plant data and dashboard screens",
+    ],
+  },
+  {
+    period: "May 2022 — Dec 2024",
+    role: "Product Engineer I",
+    company: "Noon Academy",
+    summary:
+      "Shipped and maintained Android learning experiences across authorization, assignments, payments and student engagement.",
+    points: [
+      "Migrated the Takaful authorization experience from Java to Jetpack Compose",
+      "Built assignment tracking, premium profile features and deep-linked payments",
+      "Added Firebase Remote Config, analytics events, Captcha and UI tests",
+    ],
+  },
+  {
+    period: "Oct 2021 — May 2022",
+    role: "Engineering Intern",
+    company: "Noon Academy",
+    summary:
+      "Developed a practical foundation in Jetpack Compose, Firebase authorization, event tracking and API mocking.",
+    points: [],
+  },
+];
+
+const projects = [
+  { number: "01", title: "Currency Converter", type: "Mobile application", tag: "App" },
+  { number: "02", title: "Higher or Lower", type: "Number guessing game", tag: "Game" },
+  { number: "03", title: "Firebase Use Cases", type: "Published research paper · IJSREM", tag: "Research" },
+];
+
+const skillGroups = [
+  { title: "Mobile", skills: ["Flutter", "Dart", "Kotlin", "Android SDK", "Jetpack Compose", "Firebase"] },
+  { title: "Engineering", skills: ["MVVM", "Clean Architecture", "Hilt", "Dagger", "Unit Testing", "Git"] },
+  { title: "Data & UI", skills: ["API Integration", "Charting", "Metrics Visualization", "Precision Data", "Reusable Widgets"] },
+  { title: "Growth", skills: ["SEO", "Google Ads", "Content Strategy", "Social Media", "Email Campaigns"] },
+];
+
+export default function Home() {
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${window.scrollY / max})`;
+        frame = 0;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, []);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("isVisible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6%" });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <main>
+      <div className="ambient" aria-hidden="true"><div className="grain" /></div>
+      <div className="scrollProgress" aria-hidden="true"><span ref={progressRef} /></div>
+      <section className="introGate" aria-label="Portfolio introduction">
+        <div className="introMark">UY<span>.</span></div>
+        <div className="typingWrap"><h1 className="typingText">Usman Yousuf&apos;s PORTFOLIO</h1></div>
+        <p className="introSub">Flutter · Android · Product Engineering</p>
+        <a className="scrollCue" href="#top"><span>Scroll to enter</span><i /></a>
+      </section>
+      <nav className="nav" aria-label="Main navigation">
+        <a className="brand" href="#top" aria-label="Usman Yousuf, home">UY<span>.</span></a>
+        <div className="navLinks">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+        </div>
+        <a className="navCta" href="#contact">Let&apos;s talk <span>↗</span></a>
+      </nav>
+
+      <section className="hero reveal" id="top">
+        <div className="heroGlow" />
+        <div className="characterPortrait" role="img" aria-label="Usman Yousuf, Flutter and Android developer" />
+        <div className="heroCopy">
+          <p className="eyebrow"><span className="pulse" /> Based in Delhi · Available for ambitious products</p>
+          <h1>I build mobile<br />experiences that<br /><em>move with purpose.</em></h1>
+          <p className="heroIntro">I&apos;m <strong>Usman Yousuf</strong>, a Flutter and Android engineer turning complex product requirements into precise, scalable interfaces.</p>
+          <div className="heroActions">
+            <a className="primaryButton" href="#work">Explore my work <span>↓</span></a>
+            <a className="textButton" href="/Usman-Yousuf-CV.pdf" download>Download CV <span>↗</span></a>
+          </div>
+        </div>
+        <div className="heroIndex"><span>01</span><div /><span>05</span></div>
+      </section>
+
+      <section className="section introStrip reveal" aria-label="Profile summary">
+        <p className="sectionKicker">What I do</p>
+        <p className="statement">I bridge <span>product thinking</span>, polished UI and dependable engineering — from energy intelligence dashboards to learning experiences used at scale.</p>
+        <div className="stats">
+          <div><strong>4+</strong><span>Years building products</span></div>
+          <div><strong>2</strong><span>Product domains</span></div>
+          <div><strong>8.6</strong><span>B.Tech CGPA</span></div>
+        </div>
+      </section>
+
+      <section className="section reveal" id="work">
+        <div className="sectionHeader"><div><p className="sectionKicker">Selected experience</p><h2>Where I&apos;ve made<br />an impact.</h2></div><span className="sectionNumber">02</span></div>
+        <div className="timeline">
+          {experience.map((job, index) => (
+            <article className="job" key={job.company + job.role}>
+              <div className="jobMeta"><span>0{index + 1}</span><p>{job.period}</p></div>
+              <div className="jobBody">
+                <h3>{job.role}</h3><p className="company">{job.company}</p><p className="jobSummary">{job.summary}</p>
+                {job.points.length > 0 && <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+              </div>
+              <div className="jobArrow">↗</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section projects reveal" id="projects">
+        <div className="sectionHeader"><div><p className="sectionKicker">Projects & research</p><h2>Things I&apos;ve<br />brought to life.</h2></div><span className="sectionNumber">03</span></div>
+        <div className="projectGrid">
+          {projects.map((project, index) => (
+            <article className="projectCard" key={project.title}>
+              <div className={`projectVisual visual${index + 1}`} aria-hidden="true"><div className="device"><div className="deviceScreen"><span>{project.number}</span></div></div></div>
+              <div className="projectInfo"><span className="tag">{project.tag}</span><h3>{project.title}</h3><p>{project.type}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section skills reveal" id="skills">
+        <div className="sectionHeader"><div><p className="sectionKicker">Capabilities</p><h2>Tools are temporary.<br />Craft is permanent.</h2></div><span className="sectionNumber">04</span></div>
+        <div className="skillGrid">
+          {skillGroups.map((group, index) => <article key={group.title}><span>0{index + 1}</span><h3>{group.title}</h3><div>{group.skills.map(skill => <p key={skill}>{skill}</p>)}</div></article>)}
+        </div>
+        <div className="education"><p className="sectionKicker">Education</p><div><h3>B.Tech · Computer Science</h3><p>Guru Gobind Singh Indraprastha University · February 2023 · 8.6 CGPA</p></div></div>
+      </section>
+
+      <section className="contact reveal" id="contact">
+        <p className="sectionKicker">Start a conversation</p>
+        <h2>Have something<br />worth building?</h2>
+        <a className="email" href="mailto:usmanyousuf2511@gmail.com">usmanyousuf2511@gmail.com <span>↗</span></a>
+        <div className="contactFooter"><p>Delhi, India</p><a href="tel:+919810165545">+91 98101 65545</a><p>© 2026 Usman Yousuf</p></div>
+      </section>
+    </main>
+  );
+}
